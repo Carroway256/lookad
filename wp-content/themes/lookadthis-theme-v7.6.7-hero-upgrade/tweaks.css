@@ -1,0 +1,212 @@
+
+/* v1.0.2 — safer, broader selectors */
+
+/* Make inputs/textarea full width in common form plugins */
+form[class*="wpforms"], .lat-contact, form[action*="wpforms"], form[action*="wpcf7"] {
+  max-width: 100%;
+  width: 100%;
+}
+
+form[class*="wpforms"] input[type="text"],
+form[class*="wpforms"] input[type="email"],
+form[class*="wpforms"] input[type="tel"],
+form[class*="wpforms"] textarea,
+.lat-contact input[type="text"],
+.lat-contact input[type="email"],
+.lat-contact input[type="tel"],
+.lat-contact textarea {
+  width: 100%;
+  display: block;
+}
+
+.lat-contact textarea,
+form[class*="wpforms"] textarea {
+  min-height: 220px;
+  resize: vertical;
+}
+
+/* Widen the parent card/container */
+.latx-form-card {
+  max-width: 980px !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Fix checkbox size & alignment */
+.latx-consent-row { display:flex; align-items:center; gap:.6rem; }
+.latx-consent-row input[type="checkbox"] { width:18px; height:18px; }
+
+/* Remove the app/QR card once JS tags it */
+.latx-remove { display:none !important; }
+
+@media (max-width:640px){
+  .lat-contact button[type="submit"],
+  form[class*="wpforms"] button[type="submit"],
+  form[class*="wpforms"] input[type="submit"]{ width:100%; }
+}
+
+
+/* =========================================================
+   Look AD This – Unified Card / Panel System (Homepage)
+   Goal: make all boxes + table containers share the same premium look
+   ========================================================= */
+
+:root{
+  --lad-card-radius: 22px;
+  --lad-card-border: rgba(255,255,255,0.10);
+  --lad-card-bg: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  --lad-card-shadow: 0 18px 45px rgba(0,0,0,0.45);
+  --lad-card-blur: 10px;
+  --lad-card-glow: radial-gradient(900px 260px at 20% 0%, rgba(0,167,255,0.18), transparent 60%);
+  --lad-card-glow-2: radial-gradient(900px 260px at 80% 100%, rgba(255,106,0,0.10), transparent 60%);
+  --lad-divider: rgba(255,255,255,0.08);
+}
+
+/* Base panel styles — apply broadly across homepage components */
+.card,
+.table-card,
+.lad-card,
+.latx-card,
+.portfolio-card{
+  position: relative;
+  border-radius: var(--lad-card-radius);
+  background: var(--lad-card-bg);
+  border: 1px solid var(--lad-card-border);
+  box-shadow: var(--lad-card-shadow);
+  backdrop-filter: blur(var(--lad-card-blur));
+  -webkit-backdrop-filter: blur(var(--lad-card-blur));
+  overflow: hidden;
+}
+
+/* Soft glow overlay for the "glass" feel */
+.card::before,
+.table-card::before,
+.lad-card::before,
+.latx-card::before,
+.portfolio-card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background: var(--lad-card-glow);
+  pointer-events:none;
+}
+
+.card::after,
+.table-card::after,
+.lad-card::after,
+.latx-card::after,
+.portfolio-card::after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background: var(--lad-card-glow-2);
+  pointer-events:none;
+  opacity:.85;
+}
+
+/* Consistent inner spacing */
+.card,
+.table-card,
+.lad-card,
+.latx-card,
+.portfolio-card{
+  padding: 20px 22px;
+}
+@media (max-width: 640px){
+  .card, .table-card, .lad-card, .latx-card, .portfolio-card{ padding: 16px 16px; border-radius: 18px; }
+}
+
+/* Make sure headings and text look consistent inside all cards
+   (premium CAPS / lighter font like you requested) */
+.card h3,
+.table-card h3,
+.lad-card h3,
+.latx-card h3,
+.portfolio-card h3{
+  margin-top: 0;
+  margin-bottom: 12px;
+  text-align: center;
+  font-family: "Inter", "Manrope", "Space Grotesk", system-ui, -apple-system, sans-serif !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.10em !important;
+  font-size: clamp(16px, 1.25vw, 20px) !important;
+  line-height: 1.15;
+  color: rgba(0, 220, 255, 0.95) !important;
+}
+
+/* Keep section/card titles like 'What makes us different' consistent as well */
+.lad-title{
+  justify-content: center;
+  text-align: center;
+  font-family: "Inter", "Manrope", "Space Grotesk", system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 15px;
+  color: rgba(140, 245, 255, 0.95);
+}
+
+.lad-title .lad-accent{ display:none !important; }
+
+.lad-title::after{
+  content:"";
+  display:block;
+  width:56px;
+  height:1px;
+  margin:14px auto 0;
+  background: linear-gradient(90deg, transparent, rgba(0,167,255,0.45), transparent);
+  opacity: 0.85;
+}
+
+/* Tables: keep the container glassy; make table itself clean and consistent */
+.table,
+.compare-table{
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent;
+}
+
+.table th, .table td,
+.compare-table th, .compare-table td{
+  border-bottom: 1px solid var(--lad-divider);
+  padding: 10px 12px;
+}
+
+.table tr:last-child th,
+.table tr:last-child td,
+.compare-table tr:last-child th,
+.compare-table tr:last-child td{
+  border-bottom: none;
+}
+
+/* Compare table wrapper shouldn't double-wrap awkwardly */
+.compare-wrap{
+  background: transparent !important;
+}
+
+/* Small “mini boxes” inside analytics / steps etc. keep consistent borders */
+#latx-analytics .latx-m li{
+  border-top: 1px dashed var(--lad-divider) !important;
+}
+
+/* Remove any accidental extra shadows or backgrounds from older rules */
+.card, .latx-card{
+  box-shadow: var(--lad-card-shadow) !important;
+}
+
+/* Hard override for legacy selectors that were using !important in style.css */
+.rates-grid .card h3,
+.lat-metrics .card h3,
+.lat-analytics .card h3,
+.analytics-grid .card h3,
+.basic-analytics .card h3,
+.analytics-card h3,
+section#cta .rates-grid > .card h3{
+  font-family: "Inter", "Manrope", "Space Grotesk", system-ui, -apple-system, sans-serif !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.10em !important;
+  color: rgba(0, 220, 255, 0.95) !important;
+}
